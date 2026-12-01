@@ -3,12 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Den bez dramat — Klidná mysl, jeden večer po druhém</title>
+    <title>Den klidu — Klidná mysl, jeden večer po druhém</title>
+
+    <!-- Nastavení ikony a vzhledu pro mobilní plochu -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Bez dramat">
+    <meta name="theme-color" content="#2e7d5b">
+    <link id="faviconLink" rel="icon" type="image/png">
+    <link id="appleTouchIconLink" rel="apple-touch-icon" sizes="180x180">
     
     <!-- PWA meta tagy pro přidání na plochu telefonu -->
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="Den bez dramat">
+    <meta name="apple-mobile-web-app-title" content="Den klidu">
     <meta name="theme-color" content="#f8faf9">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234a7c59'/%3E%3Cpath d='M30 52 L44 66 L72 36' fill='none' stroke='%23ffffff' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 
@@ -1023,7 +1031,7 @@
     <header>
         <div class="brand">
             <h1>
-                <span>Den bez dramat</span>
+                <span>Den klidu</span>
                 <span aria-hidden="true">🌿</span>
             </h1>
             <p>Klidná mysl, jeden večer po druhém</p>
@@ -1288,6 +1296,25 @@
 <div class="toast" id="toast">Uloženo</div>
 
 <script>
+    // Generování ostré PNG ikony (180x180) pro prohlížeč i plochu mobilu
+    (function generateAppIcons() {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 100 100">
+            <rect width="100" height="100" fill="#2e7d5b"/>
+            <path d="M72 28C46 28 28 46 28 72c18 0 36-8 44-24 4-8 4-15 0-20z" fill="#ffffff"/>
+            <path d="M28 72c14-14 26-24 44-32" stroke="#2e7d5b" stroke-width="5" stroke-linecap="round" fill="none"/>
+        </svg>`;
+        const img = new Image();
+        img.onload = () => {
+            const canvas = document.createElement("canvas");
+            canvas.width = 180;
+            canvas.height = 180;
+            canvas.getContext("2d").drawImage(img, 0, 0, 180, 180);
+            const pngUrl = canvas.toDataURL("image/png");
+            document.getElementById("faviconLink").href = pngUrl;
+            document.getElementById("appleTouchIconLink").href = pngUrl;
+        };
+        img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    })();
     /**
      * Sbírka 32 českých motivačních citátů o vnitřním klidu, nadhledu a stoicismu
      */
@@ -1316,13 +1343,13 @@
         { text: "Když je mysl klidná, i ty nejtěžší věci se zdají lehčí.", author: "Neznámý autor" },
         { text: "Nech minulost minulostí a užij si ticho tohoto večera.", author: "Neznámý autor" },
         { text: "Trpělivost a nadhled dokážou rozpustit i ten největší mrak.", author: "Neznámý autor" },
-        { text: "Jsi kapitánem své vlastní nálady. Dnes jsi kormidloval/a skvěle.", author: "Den bez dramat" },
+        { text: "Jsi kapitánem své vlastní nálady. Dnes jsi kormidloval/a skvěle.", author: "Den klidu" },
         { text: "Skutečná svoboda je schopnost nechat věci plynout bez nutnosti je kontrolovat.", author: "Neznámý autor" },
         { text: "Dobrý spánek začíná klidným svědomím a čistou hlavou.", author: "Přísloví" },
         { text: "Více trpíme ve své představivosti než ve skutečnosti.", author: "Seneca" },
         { text: "To, co tě rozčiluje, tě ovládá. Dnes jsi zůstal/a svobodný/á.", author: "Stoické přísloví" },
         { text: "Méně spěchu, méně hluku, více přítomného okamžiku.", author: "Neznámý autor" },
-        { text: "I malý krok ke klidu je velkým vítězstvím nad chaosem.", author: "Den bez dramat" },
+        { text: "I malý krok ke klidu je velkým vítězstvím nad chaosem.", author: "Den klidu" },
         { text: "Nepotřebuješ vyhrát každou bitvu, abys vyhrál/a svůj vnitřní mír.", author: "Neznámý autor" }
     ];
 
@@ -1763,7 +1790,7 @@ function handleDayCellClick(dateKey) {
             titleEl.style.color = "var(--drama-primary)";
             quoteBox.style.display = "none";
             noteLabel.textContent = "Co se dělo a co si z toho odnášíš? (volitelné):";
-            toggleBtn.textContent = "Změnit na „Den bez dramat“ ✓";
+            toggleBtn.textContent = "Změnit na „Den klidu“ ✓";
         }
 
         document.getElementById("dayModal").classList.add("open");
